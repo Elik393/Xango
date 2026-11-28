@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xango — Xankəndidə hər şey qapına qədər</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF8F1;
+    --bg-alt:#F1EAD9;
+    --ink:#1E2A22;
+    --brand:#335642;
+    --brand-dark:#22392C;
+    --accent:#C06024;
+    --muted-real:#756B5C;
+    --line:#E1D8C4;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--ink);
+    font-weight:600;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* ---- Header ---- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(251,248,241,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1080px;margin:0 auto;
+  }
+  .logo-img{
+    height:30px;width:auto;display:block;
+  }
+  .nav-cta{
+    background:var(--brand);color:#fff;text-decoration:none;
+    padding:10px 20px;border-radius:100px;font-size:14px;font-weight:600;
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{background:var(--brand-dark);}
+
+  /* ---- Hero ---- */
+  .hero{
+    padding:72px 0 88px;
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 54px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+  .hero p.lede{
+    margin-top:20px;font-size:18px;color:var(--muted-real);max-width:46ch;
+  }
+  .hero-actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--brand);color:#fff;text-decoration:none;
+    padding:14px 26px;border-radius:100px;font-weight:700;font-size:15px;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);}
+  .btn-secondary{
+    border:1px solid var(--line);text-decoration:none;color:var(--ink);
+    padding:14px 22px;border-radius:100px;font-weight:600;font-size:15px;
+  }
+
+  /* order-ticket mockup */
+  .ticket{
+    background:#fff;border-radius:20px;padding:26px;
+    box-shadow:0 24px 60px -30px rgba(30,42,34,0.35);
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .ticket-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px;
+  }
+  .ticket-row:last-child{border-bottom:none;}
+  .tag{
+    font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;
+  }
+  .tag.market{background:#E4F0E9;color:var(--brand-dark);}
+  
+  .ticket-total{
+    margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;font-weight:700;font-size:16px;
+  }
+  .ticket-pin{
+    position:absolute;top:-14px;right:24px;
+    background:var(--accent);color:#fff;font-size:12px;font-weight:700;
+    padding:6px 14px;border-radius:100px;
+    box-shadow:0 8px 18px -8px rgba(193,68,45,0.6);
+  }
+
+  /* ---- Section shared ---- */
+  section{padding:64px 0;}
+  .section-head{max-width:56ch;margin-bottom:40px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,34px);}
+  .section-head p{color:var(--muted-real);margin-top:12px;font-size:16px;}
+
+  /* ---- How it works ---- */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .step{border-top:2px solid var(--ink);padding-top:16px;}
+  .step .num{font-family:'Fraunces',serif;font-size:15px;color:var(--muted-real);}
+  .step h3{font-size:19px;margin-top:8px;}
+  .step p{margin-top:8px;color:var(--muted-real);font-size:15px;}
+
+  /* ---- Cards grid (markets / pharmacy) ---- */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:16px;
+  }
+  .place-card{
+    background:var(--bg-alt);border-radius:var(--radius);padding:22px;
+    border:1px solid var(--line);
+  }
+  .place-card h3{font-size:18px;}
+  .place-card p{margin:8px 0 0;font-size:14px;color:var(--muted-real);}
+  .place-card .order-link{
+    display:inline-block;margin-top:14px;font-size:14px;font-weight:700;
+    color:var(--brand-dark);text-decoration:none;
+  }
+  .place-card .order-link:hover{text-decoration:underline;}
+  
+
+  /* ---- Sifariş forması ---- */
+  .order-form{
+    display:grid;gap:18px;max-width:420px;
+  }
+  .order-form label{
+    display:flex;flex-direction:column;gap:8px;
+    font-size:14px;font-weight:600;color:var(--ink);
+  }
+  .order-form input{
+    font-family:inherit;font-size:15px;color:var(--ink);
+    padding:13px 16px;border-radius:10px;
+    border:1px solid var(--line);background:#fff;
+  }
+  .order-form input:focus{
+    outline:none;border-color:var(--brand);
+    box-shadow:0 0 0 3px rgba(51,86,66,0.15);
+  }
+  .order-form input:invalid.touched,.order-form textarea:invalid.touched{border-color:var(--accent);}
+  .order-form .btn-primary{
+    border:none;cursor:pointer;justify-self:start;font-family:inherit;
+  }
+  .form-note{
+    margin:0;font-size:13px;color:var(--accent);font-weight:600;
+  }
+  .form-note.form-note--ok{color:var(--brand-dark);}
+
+  .band{
+    background:var(--ink);color:#F1EAD9;border-radius:24px;
+    padding:48px 40px;
+  }
+  .band h2{color:#fff;font-size:clamp(24px,3vw,30px);}
+  .band p{color:#C9C2B2;margin-top:12px;max-width:52ch;font-size:15px;}
+  .band .btn-primary{background:var(--accent);}
+  .band .btn-primary:hover{background:#a3392a;}
+
+  footer{
+    border-top:1px solid var(--line);padding:36px 0;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-size:14px;color:var(--muted-real);
+  }
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+  }
+
+  /* ---- Splash / açılış ekranı ---- */
+  body.splash-lock{overflow:hidden;}
+  .splash{
+    position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;
+    background:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    animation:splashFadeOut .5s ease forwards;
+    animation-delay:1.35s;
+  }
+  .splash img{
+    width:min(64vw, 360px);
+    opacity:0;
+    animation:splashLogoIn .7s cubic-bezier(.22,.61,.36,1) forwards;
+    animation-delay:.15s;
+  }
+  @keyframes splashLogoIn{
+    from{opacity:0;transform:translateY(14px) scale(.92);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  @keyframes splashFadeOut{
+    from{opacity:1;visibility:visible;}
+    to{opacity:0;visibility:hidden;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .splash{animation-duration:.2s;animation-delay:.3s;}
+    .splash img{animation:none;opacity:1;}
+  }
+
+  /* ---- Xango: wordmark ---- */
+  .logo-word{font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:var(--brand);text-decoration:none;letter-spacing:-0.02em;}
+  .logo-word span{color:var(--accent);}
+  .splash-word{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(56px,14vw,96px);color:var(--brand);letter-spacing:-0.02em;
+    opacity:0;animation:splashLogoIn .7s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:.15s;}
+  .splash-word span{color:var(--accent);}
+  @media (prefers-reduced-motion: reduce){.splash-word{animation:none;opacity:1;}}
+
+  /* ---- Xango: kateqoriyalar ---- */
+  .tag.restaurant{background:#F3E6C8;color:#8A5A00;}
+  .tag.doner{background:#F7E2DC;color:var(--accent);}
+  .tag.sweets{background:#F3DDE8;color:#8A2F5C;}
+  .tag.pharmacy{background:#E3EAF5;color:#2F4F8A;}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .chip{
+    font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
+    padding:10px 18px;border-radius:100px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);transition:background .2s ease,color .2s ease;
+  }
+  .chip:hover{background:var(--bg-alt);}
+  .chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+  .place-card .cat-tag{margin-bottom:12px;display:inline-block;}
+  .place-card[hidden]{display:none;}
+  .place-card.pharmacy .order-link{color:#2F4F8A;}
+  .place-card.restaurant .order-link{color:#8A5A00;}
+  .place-card.sweets .order-link{color:#8A2F5C;}
+  .order-form textarea{
+    font-family:inherit;font-size:15px;color:var(--ink);resize:vertical;min-height:90px;
+    padding:13px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  }
+  .order-form textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(51,86,66,0.15);}
+  .chosen{font-size:14px;color:var(--brand-dark);font-weight:700;margin:0;}
+</style>
+</head>
+<body>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-word">Xan<span>go</span></div>
+</div>
+
+<header>
+  <div class="nav">
+    <a class="logo-word" href="#">Xan<span>go</span></a>
+    <a class="nav-cta" href="#sifaris">Sifariş ver</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div>
+      <h1>Xankəndidə istədiyin yerdən qapına qədər.</h1>
+      <p class="lede">Market, aptek, restoran, dönər, şirniyyat — evdən çıxmadan sifariş ver, biz gətirək. Tək bir WhatsApp mesajı qədər asan.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#yerler">Yerləri gör</a>
+        <a class="btn-secondary" href="#neceisleyir">Necə işləyir?</a>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-pin">Xankəndi</div>
+      <div class="ticket-row">
+        <span>2 çörək, 1L süd</span>
+        <span class="tag market">Market</span>
+      </div>
+      <div class="ticket-row">
+        <span>1 dönər, 1 ayran</span>
+        <span class="tag doner">Dönər</span>
+      </div>
+      <div class="ticket-row">
+        <span>Paxlava, 1 kq</span>
+        <span class="tag sweets">Şirniyyat</span>
+      </div>
+      <div class="ticket-row">
+        <span>Çatdırılma vaxtı</span>
+        <span>~40 dəq</span>
+      </div>
+      <div class="ticket-total">
+        <span>Sifariş qapıda</span>
+        <span>💬 WhatsApp</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NECƏ İŞLƏYİR ============ -->
+  <section id="neceisleyir">
+    <div class="section-head">
+      <h2>Sifariş vermək üç addımdır</h2>
+      <p>Tətbiq yükləməyə, qeydiyyatdan keçməyə ehtiyac yoxdur — birbaşa WhatsApp üzərindən.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Yeri seç</h3>
+        <p>Market, aptek, restoran, dönər və ya şirniyyat — siyahıdan istədiyin yeri tap.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Formu doldur</h3>
+        <p>Nə istədiyini, adını və ünvanını yaz — WhatsApp mesajı özü hazırlanır.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Qapında qəbul et</h3>
+        <p>Sifarişin hazırlanır və ünvanına çatdırılır, ödənişi qapıda edirsən.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ YERLƏR ============ -->
+  <!--
+    BURA DİQQƏT: Yeni yer əlavə etmək üçün aşağıdakı "place-card" bloklarından birini
+    kopyalayıb yapışdır. Kateqoriya: market, pharmacy, restaurant, doner, sweets
+    (class və data-cat eyni olmalıdır, span.tag-ın da class-ı eyni olsun).
+  -->
+  <section id="yerler">
+    <div class="section-head">
+      <h2>Hara sifariş verək?</h2>
+      <p>Hazırda bu yerlərdən sifariş qəbul edirik. Siyahı tezliklə genişlənəcək.</p>
+    </div>
+    <div class="chips" id="chips">
+      <button type="button" class="chip active" data-filter="all">Hamısı</button>
+      <button type="button" class="chip" data-filter="market">Market</button>
+      <button type="button" class="chip" data-filter="pharmacy">Aptek</button>
+      <button type="button" class="chip" data-filter="restaurant">Restoran</button>
+      <button type="button" class="chip" data-filter="doner">Dönər</button>
+      <button type="button" class="chip" data-filter="sweets">Şirniyyat</button>
+    </div>
+    <div class="grid" id="placeGrid">
+      <div class="place-card market" data-cat="market">
+        <span class="tag market cat-tag">Market</span>
+        <h3>Mərkəz Market</h3>
+        <p>Ərzaq, təmizlik məhsulları, içkilər.</p>
+        <a class="order-link" href="#sifaris" data-place="Mərkəz Market">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card market" data-cat="market">
+        <span class="tag market cat-tag">Market</span>
+        <h3>Xan Bazar</h3>
+        <p>Meyvə-tərəvəz, süd məhsulları, çörək.</p>
+        <a class="order-link" href="#sifaris" data-place="Xan Bazar">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card market" data-cat="market">
+        <span class="tag market cat-tag">Market</span>
+        <h3>Ailə Market</h3>
+        <p>Gündəlik ehtiyaclar, uşaq qidası.</p>
+        <a class="order-link" href="#sifaris" data-place="Ailə Market">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card pharmacy" data-cat="pharmacy">
+        <span class="tag pharmacy cat-tag">Aptek</span>
+        <h3>Şəfa Aptek</h3>
+        <p>Gündəlik dərmanlar, vitaminlər, uşaq üçün preparatlar.</p>
+        <a class="order-link" href="#sifaris" data-place="Şəfa Aptek">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card pharmacy" data-cat="pharmacy">
+        <span class="tag pharmacy cat-tag">Aptek</span>
+        <h3>Xankəndi Aptek</h3>
+        <p>Reseptli dərmanlar, tibbi ləvazimatlar.</p>
+        <a class="order-link" href="#sifaris" data-place="Xankəndi Aptek">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card restaurant" data-cat="restaurant">
+        <span class="tag restaurant cat-tag">Restoran</span>
+        <h3>Restoran 1</h3>
+        <p>Əsas yeməklər, şorbalar, salatlar.</p>
+        <a class="order-link" href="#sifaris" data-place="Restoran 1">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card restaurant" data-cat="restaurant">
+        <span class="tag restaurant cat-tag">Restoran</span>
+        <h3>Restoran 2</h3>
+        <p>Ev yeməkləri, kabab, içkilər.</p>
+        <a class="order-link" href="#sifaris" data-place="Restoran 2">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card doner" data-cat="doner">
+        <span class="tag doner cat-tag">Dönər</span>
+        <h3>Dönər 1</h3>
+        <p>Tavuq və mal dönəri, lavaş, ayran.</p>
+        <a class="order-link" href="#sifaris" data-place="Dönər 1">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card doner" data-cat="doner">
+        <span class="tag doner cat-tag">Dönər</span>
+        <h3>Dönər 2</h3>
+        <p>Dönər, hot-doq, fri.</p>
+        <a class="order-link" href="#sifaris" data-place="Dönər 2">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card sweets" data-cat="sweets">
+        <span class="tag sweets cat-tag">Şirniyyat</span>
+        <h3>Şirniyyat 1</h3>
+        <p>Tort, pasta, paxlava.</p>
+        <a class="order-link" href="#sifaris" data-place="Şirniyyat 1">Buradan sifariş ver →</a>
+      </div>
+      <div class="place-card sweets" data-cat="sweets">
+        <span class="tag sweets cat-tag">Şirniyyat</span>
+        <h3>Şirniyyat 2</h3>
+        <p>Şirniyyat, kofe, tortlar sifarişlə.</p>
+        <a class="order-link" href="#sifaris" data-place="Şirniyyat 2">Buradan sifariş ver →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SİFARİŞ FORMASI ============ -->
+  <section id="sifaris">
+    <div class="section-head">
+      <h2>Məlumatlarını yaz, mesajı özümüz hazırlayaq</h2>
+      <p>Aşağıdakı xanaları doldur — "WhatsApp-a göndər" düyməsi sənin əvəzinə mesajı yazıb WhatsApp-ı açacaq, sən sadəcə göndər.</p>
+    </div>
+    <form id="orderForm" class="order-form" novalidate>
+      <input type="hidden" id="of-place" value="">
+      <p class="chosen" id="of-chosen" hidden></p>
+      <label for="of-items">Nə sifariş edirsən?
+        <textarea id="of-items" name="items" placeholder="Məs: 2 dönər, 1 ayran" required></textarea>
+      </label>
+      <label for="of-name">Ad Soyad
+        <input type="text" id="of-name" name="name" placeholder="Adın Soyadın" autocomplete="name" required>
+      </label>
+      <label for="of-address">Ünvan
+        <input type="text" id="of-address" name="address" placeholder="Küçə, ev / mənzil" autocomplete="street-address" required>
+      </label>
+      <p class="form-note" id="of-note" hidden>Zəhmət olmasa bütün xanaları doldur.</p>
+      <button type="submit" class="btn-primary">WhatsApp-a göndər</button>
+    </form>
+  </section>
+
+  <!-- ============ ÇAĞIRIŞ BANDI ============ -->
+  <section>
+    <div class="band">
+      <h2>Sifarişini indi WhatsApp ilə göndər</h2>
+      <p>Market, aptek, restoran, dönər, şirniyyat — hamısı üçün tək nömrə: +994 55 393 10 08. Yazmağın kifayətdir, qalanını biz həll edirik.</p>
+      <div style="margin-top:24px;">
+        <a class="btn-primary" href="#sifaris">Sifariş formasını doldur</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Xango — Xankəndi</div>
+    <div>+994 55 393 10 08</div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var splash = document.getElementById('splash');
+  if(!splash) return;
+  document.body.classList.add('splash-lock');
+  function done(){
+    splash.style.display = 'none';
+    document.body.classList.remove('splash-lock');
+  }
+  splash.addEventListener('animationend', function(e){
+    if(e.target === splash) done();
+  });
+  setTimeout(done, 2200);
+})();
+</script>
+
+<script>
+(function(){
+  // Kateqoriya filtri
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#placeGrid .place-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.classList.toggle('active', c === chip); });
+      cards.forEach(function(card){
+        card.hidden = !(f === 'all' || card.getAttribute('data-cat') === f);
+      });
+    });
+  });
+
+  var form = document.getElementById('orderForm');
+  var placeField = document.getElementById('of-place');
+  var chosen = document.getElementById('of-chosen');
+  var note = document.getElementById('of-note');
+  if(!form) return;
+
+  // Yer kartına klik: gizli sahəni doldurur, forma keçir
+  document.querySelectorAll('.order-link[data-place]').forEach(function(link){
+    link.addEventListener('click', function(){
+      placeField.value = link.getAttribute('data-place') || '';
+      chosen.textContent = 'Seçilən yer: ' + placeField.value;
+      chosen.hidden = false;
+    });
+  });
+
+  function generateOrderNumber(){
+    var code = Date.now().toString(36).toUpperCase().slice(-6);
+    return 'XG-' + code;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var items = document.getElementById('of-items').value.trim();
+    var name = document.getElementById('of-name').value.trim();
+    var address = document.getElementById('of-address').value.trim();
+    var place = placeField.value.trim();
+
+    if(!items || !name || !address){
+      note.hidden = false;
+      note.classList.remove('form-note--ok');
+      note.textContent = 'Zəhmət olmasa bütün xanaları doldur.';
+      form.querySelectorAll('input[required], textarea[required]').forEach(function(inp){
+        inp.classList.add('touched');
+      });
+      return;
+    }
+
+    var orderNumber = generateOrderNumber();
+    var lines = ['Salam, sifariş vermək istəyirəm.'];
+    if(place){ lines.push('Yer: ' + place); }
+    lines.push('Sifariş nömrəsi: ' + orderNumber);
+    lines.push('Sifariş: ' + items);
+    lines.push('Ad: ' + name);
+    lines.push('Ünvan: ' + address);
+
+    note.hidden = false;
+    note.classList.add('form-note--ok');
+    note.textContent = 'Sifariş nömrən: ' + orderNumber + ' — WhatsApp açılır.';
+
+    var url = 'https://wa.me/994553931008?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>

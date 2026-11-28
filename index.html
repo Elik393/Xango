@@ -154,16 +154,20 @@
     display:flex;flex-direction:column;gap:8px;
     font-size:14px;font-weight:600;color:var(--ink);
   }
-  .order-form input{
+  .order-form input,
+  .order-form select{
     font-family:inherit;font-size:15px;color:var(--ink);
     padding:13px 16px;border-radius:10px;
     border:1px solid var(--line);background:#fff;
   }
-  .order-form input:focus{
+  .order-form input:focus,
+  .order-form select:focus{
     outline:none;border-color:var(--brand);
     box-shadow:0 0 0 3px rgba(51,86,66,0.15);
   }
-  .order-form input:invalid.touched,.order-form textarea:invalid.touched{border-color:var(--accent);}
+  .order-form input:invalid.touched,
+  .order-form textarea:invalid.touched,
+  .order-form select:invalid.touched{border-color:var(--accent);}
   .order-form .btn-primary{
     border:none;cursor:pointer;justify-self:start;font-family:inherit;
   }
@@ -320,7 +324,7 @@
       <div class="step">
         <div class="num">02</div>
         <h3>Formu doldur</h3>
-        <p>Nə istədiyini, adını və ünvanını yaz — WhatsApp mesajı özü hazırlanır.</p>
+        <p>Nə istədiyini, adını, ünvanını və çatdırılma vaxtını seç — WhatsApp mesajı özü hazırlanır.</p>
       </div>
       <div class="step">
         <div class="num">03</div>
@@ -331,11 +335,6 @@
   </section>
 
   <!-- ============ YERLƏR ============ -->
-  <!--
-    BURA DİQQƏT: Yeni yer əlavə etmək üçün aşağıdakı "place-card" bloklarından birini
-    kopyalayıb yapışdır. Kateqoriya: market, pharmacy, restaurant, doner, sweets
-    (class və data-cat eyni olmalıdır, span.tag-ın da class-ı eyni olsun).
-  -->
   <section id="yerler">
     <div class="section-head">
       <h2>Hara sifariş verək?</h2>
@@ -431,6 +430,9 @@
       <label for="of-items">Nə sifariş edirsən?
         <textarea id="of-items" name="items" placeholder="Məs: 2 dönər, 1 ayran" required></textarea>
       </label>
+      <label for="of-delivery-time">Çatdırılma vaxtı
+        <select id="of-delivery-time" name="deliveryTime" required></select>
+      </label>
       <label for="of-name">Ad Soyad
         <input type="text" id="of-name" name="name" placeholder="Adın Soyadın" autocomplete="name" required>
       </label>
@@ -446,7 +448,7 @@
   <section>
     <div class="band">
       <h2>Sifarişini indi WhatsApp ilə göndər</h2>
-      <p>Market, aptek, restoran, dönər, şirniyyat — hamısı üçün tək nömrə: +994 55 393 10 08. Yazmağın kifayətdir, qalanını biz həll edirik.</p>
+      <p>Market, aptek, restoran, dönər, şirniyyat — hamısı üçün tək nömrə: +994 70 393 10 08. Yazmağın kifayətdir, qalanını biz həll edirik.</p>
       <div style="margin-top:24px;">
         <a class="btn-primary" href="#sifaris">Sifariş formasını doldur</a>
       </div>
@@ -455,7 +457,7 @@
 
   <footer>
     <div>Xango — Xankəndi</div>
-    <div>+994 55 393 10 08</div>
+    <div>+994 70 393 10 08</div>
   </footer>
 
 </div>
@@ -495,7 +497,66 @@
   var placeField = document.getElementById('of-place');
   var chosen = document.getElementById('of-chosen');
   var note = document.getElementById('of-note');
+  var timeSelect = document.getElementById('of-delivery-time');
   if(!form) return;
+
+  function pad(n){
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  function formatTime(date){
+    return pad(date.getHours()) + ':' + pad(date.getMinutes());
+  }
+
+  // Çatdırılma vaxtlarını dinamik doldurur:
+  // Cari vaxtdan ən azı 30 dəq sonra başlayan ilk tam :00 və ya :30 periodu (məs. 14:23 -> 15:00 - 15:30)
+  // və 3 saata qədər 30 dəqiqəlik aralıqlar
+  function populateDeliveryTimes(){
+    if(!timeSelect) return;
+    var previousVal = timeSelect.value;
+    timeSelect.innerHTML = '';
+
+    var now = new Date();
+    var minStart = new Date(now.getTime() + 30 * 60000);
+    var firstSlotStart = new Date(minStart.getTime());
+    firstSlotStart.setSeconds(0, 0);
+
+    var mins = firstSlotStart.getMinutes();
+    if(mins > 0 && mins <= 30){
+      firstSlotStart.setMinutes(30);
+    } else if(mins > 30){
+      firstSlotStart.setHours(firstSlotStart.getHours() + 1);
+      firstSlotStart.setMinutes(0);
+    }
+
+    var maxEnd = new Date(now.getTime() + 3 * 60 * 60000);
+    var slotStart = new Date(firstSlotStart.getTime());
+
+    while(true){
+      var slotEnd = new Date(slotStart.getTime() + 30 * 60000);
+      if(slotEnd > maxEnd && timeSelect.options.length > 0){
+        break;
+      }
+      var label = formatTime(slotStart) + ' - ' + formatTime(slotEnd);
+      var opt = document.createElement('option');
+      opt.value = label;
+      opt.textContent = label;
+      timeSelect.appendChild(opt);
+      slotStart = slotEnd;
+    }
+
+    if(previousVal){
+      for(var i = 0; i < timeSelect.options.length; i++){
+        if(timeSelect.options[i].value === previousVal){
+          timeSelect.value = previousVal;
+          break;
+        }
+      }
+    }
+  }
+
+  populateDeliveryTimes();
+  setInterval(populateDeliveryTimes, 60000);
 
   // Yer kartına klik: gizli sahəni doldurur, forma keçir
   document.querySelectorAll('.order-link[data-place]').forEach(function(link){
@@ -514,15 +575,16 @@
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var items = document.getElementById('of-items').value.trim();
+    var deliveryTime = timeSelect ? timeSelect.value.trim() : '';
     var name = document.getElementById('of-name').value.trim();
     var address = document.getElementById('of-address').value.trim();
     var place = placeField.value.trim();
 
-    if(!items || !name || !address){
+    if(!items || !deliveryTime || !name || !address){
       note.hidden = false;
       note.classList.remove('form-note--ok');
       note.textContent = 'Zəhmət olmasa bütün xanaları doldur.';
-      form.querySelectorAll('input[required], textarea[required]').forEach(function(inp){
+      form.querySelectorAll('input[required], textarea[required], select[required]').forEach(function(inp){
         inp.classList.add('touched');
       });
       return;
@@ -533,6 +595,7 @@
     if(place){ lines.push('Yer: ' + place); }
     lines.push('Sifariş nömrəsi: ' + orderNumber);
     lines.push('Sifariş: ' + items);
+    lines.push('Çatdırılma vaxtı: ' + deliveryTime);
     lines.push('Ad: ' + name);
     lines.push('Ünvan: ' + address);
 
@@ -540,7 +603,7 @@
     note.classList.add('form-note--ok');
     note.textContent = 'Sifariş nömrən: ' + orderNumber + ' — WhatsApp açılır.';
 
-    var url = 'https://wa.me/994553931008?text=' + encodeURIComponent(lines.join('\n'));
+    var url = 'https://wa.me/994703931008?text=' + encodeURIComponent(lines.join('\n'));
     window.open(url, '_blank', 'noopener');
   });
 })();
